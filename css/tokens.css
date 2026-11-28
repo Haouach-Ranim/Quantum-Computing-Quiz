@@ -1,0 +1,16 @@
+:root {
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: "Jost", "Segoe UI", Arial, sans-serif;
+
+    --ink: #3a2a18;
+    --muted: #6f5a40;
+    --gold: #9c7a35;
+    --line: rgba(120, 88, 38, 0.55);
+    --paper: rgba(252, 244, 222, 0.86);
+    --navy: #6E4926;
+    --navy-text: #f3e3b8;
+    --accent: #EDD4AF;
+    --accent-dark: #633B1A;
+    --ok: #4e6e26;
+    --bad: #a8402f;
+}

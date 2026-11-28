@@ -1,0 +1,84 @@
+.opts { counter-reset: opt; }
+
+.qtype {
+    display: block;
+    margin-bottom: .25rem;
+    font-family: var(--sans);
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: .7;
+}
+
+.opts.vf { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.opts.vf .option { justify-content: center; text-align: center; }
+.opts.vf .option::before { display: none; }
+.opts.vf .option::after { margin-left: 10px; }
+
+.option {
+    counter-increment: opt;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 7px;
+    padding: 8px 10px;
+    text-align: left;
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--ink);
+    background: rgba(255, 252, 240, 0.75);
+    border: 1px solid rgba(90, 60, 25, 0.35);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+.option::before {
+    content: counter(opt, upper-alpha);
+    flex: 0 0 22px;
+    height: 22px;
+    display: grid;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    color: var(--accent);
+}
+.option:hover:not(:disabled) { border-color: var(--accent); background: #fffaf0; }
+.option:disabled { cursor: default; color: var(--ink); }
+
+.option.ok, .option.bad { color: var(--ink); font-weight: 600; }
+.option.ok { background: #d9f7ee; border-color: #0f9d78; }
+.option.bad { background: #ffe0ea; border-color: #d6285f; }
+
+/* Feedback is never conveyed by colour alone: a text label is added too. */
+.option.ok::after, .option.bad::after {
+    margin-left: auto;
+    padding-left: 8px;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.option.ok::after { content: "✓ Correct"; color: var(--ok); }
+.option.bad::after { content: "✗ Not right"; color: var(--bad); }
+
+.feedback {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+    border: 1px solid;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.35;
+    animation: feedback-in 0.35s ease-out;
+}
+.feedback.ok { color: #0f9d78; background: rgba(78, 110, 38, 0.16); border-color: var(--ok); }
+.feedback.bad { color: #d6285f; background: rgba(168, 64, 47, 0.14); border-color: var(--bad); }
+@keyframes feedback-in { from { opacity: 0; transform: translateY(6px); } }

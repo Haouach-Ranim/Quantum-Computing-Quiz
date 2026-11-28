@@ -1,0 +1,108 @@
+#home h2 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 8px 0 28px;
+    font-size: 2.2rem;
+    font-weight: 600;
+}
+#home h2::before, #home h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.6;
+}
+
+.levels {
+    display: grid;
+    justify-content: center;
+    grid-template-columns: repeat(2, minmax(0, 380px));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.level:nth-child(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 100%;
+    max-width: 380px;
+}
+
+.level {
+    position: relative;
+    min-height: 210px;
+    padding: 40px 130px 24px 26px;
+    text-align: left;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: #6E4926;
+    cursor: pointer;
+    background: #EDD4AF;
+    border: 1px solid #BD935F;
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 0 6px rgba(226, 188, 136, 0.7),
+        inset 0 0 0 7px #BD935F,
+        0 8px 20px rgba(99, 59, 26, 0.22);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.level::before {
+    position: absolute;
+    top: 17px;
+    left: 26px;
+    font-family: var(--sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #9B6633;
+}
+.level:nth-child(1)::before { content: "Level I"; }
+.level:nth-child(2)::before { content: "Level II"; }
+.level:nth-child(3)::before { content: "Level III"; }
+
+.level strong {
+    display: block;
+    margin: 6px 0 4px;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #6E4926;
+}
+
+.level:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow:
+        inset 0 0 0 6px #DEB680,
+        inset 0 0 0 7px #ECD0A9,
+        0 14px 28px rgba(99, 59, 26, 0.3);
+}
+
+.level:disabled { opacity: 0.82; cursor: not-allowed; filter: sepia(0.25); }
+.level:disabled strong { color: var(--muted); }
+
+/* Level emblem (was declared three times, identically) */
+.level::after {
+    content: "";
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    width: 96px;
+    height: 96px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.95;
+}
+.level:nth-child(1)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%236E4926' stroke-width='1.3'%3E%3Ccircle cx='50' cy='50' r='46' stroke='%23BD935F'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='13'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='13' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='34' ry='13' transform='rotate(120 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='6' fill='%239B6633'/%3E%3Ccircle cx='22' cy='50' r='3.5' fill='%23D6AA71' stroke='%23633B1A' stroke-width='1'/%3E%3Ccircle cx='68' cy='21' r='3.5' fill='%23D6AA71' stroke='%23633B1A' stroke-width='1'/%3E%3C/svg%3E");
+}
+.level:nth-child(2)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='none' stroke='%23BD935F' stroke-width='1'/%3E%3Cg fill='none' stroke='%236E4926' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M13 50 C22 50 22 26 32 26 S42 74 52 74 S62 26 72 26 S82 50 87 50'/%3E%3Cpath d='M13 50 C22 50 22 37 32 37 S42 63 52 63 S62 37 72 37 S82 50 87 50' stroke='%239B6633' stroke-dasharray='2 3'/%3E%3Cpath d='M14 50 H86' stroke='%23D6AA71' stroke-dasharray='2 4'/%3E%3C/g%3E%3Ccircle cx='52' cy='74' r='3' fill='%239B6633'/%3E%3C/svg%3E");
+}
+.level:nth-child(3)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='none' stroke='%23BD935F' stroke-width='1'/%3E%3Cg fill='none' stroke='%236E4926' stroke-width='1.3'%3E%3Ccircle cx='32' cy='39' r='17'/%3E%3Ccircle cx='68' cy='61' r='17'/%3E%3Cellipse cx='32' cy='39' rx='17' ry='6' transform='rotate(-25 32 39)'/%3E%3Cellipse cx='68' cy='61' rx='17' ry='6' transform='rotate(-25 68 61)'/%3E%3Cpath d='M44 47 Q50 50 56 53' stroke='%239B6633' stroke-width='2' stroke-dasharray='2 3'/%3E%3C/g%3E%3Ccircle cx='32' cy='39' r='4' fill='%239B6633'/%3E%3Ccircle cx='68' cy='61' r='4' fill='%23D6AA71' stroke='%23633B1A' stroke-width='1'/%3E%3C/svg%3E");
+}

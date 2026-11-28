@@ -1,0 +1,37 @@
+@media (max-width: 1024px) {
+    .levels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+    .level:nth-child(3) {
+        grid-column: 1 / -1;
+        justify-self: center;
+    }
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 18px;
+    }
+    .topbar, .actions { flex-wrap: wrap; }
+    .topbar h2 { min-width: 0; flex: 1 1 250px; }
+}
+
+/* The two original max-width:600px blocks, merged in original order */
+@media (max-width: 600px) {
+    header { padding-top: 36px; }
+    .level { padding-right: 112px; min-height: 190px; }
+    .level::after { width: 80px; height: 80px; }
+    .level strong { font-size: 1.7rem; }
+    .card { height: 370px; }
+    .result::after { display: none; }
+    .result::before { font-size: 1.8rem; }
+
+    .levels, .grid { grid-template-columns: minmax(0, 1fr); }
+    .level:nth-child(3) { grid-column: auto; justify-self: stretch; }
+    .topbar { flex-wrap: wrap; }
+    .topbar h2 { font-size: 1.6rem; flex: 1 1 100%; min-width: 0; }
+    .actions { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card .inner, .card, .level, .btn { transition: none; }
+}
