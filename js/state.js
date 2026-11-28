@@ -1,4 +1,4 @@
-
+import { LEVELS } from "./levels.js";
 
 export const state = LEVELS.map(() => ({
     unlocked: false,

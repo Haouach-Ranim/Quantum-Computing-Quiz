@@ -6,6 +6,7 @@ import { getTotals } from "../scoring.js";
 import { renderBreakdown } from "./breakdown.js";
 import { makeCard } from "./card.js";
 import { updateStatus } from "./status.js";
+import { LEVELS } from "../levels.js";
 
 export function renderHome() {
     const box = $("levels");
