@@ -1,4 +1,4 @@
-/* global LEVELS */
+import { LEVELS } from "./levels.js";
 import { $ } from "./dom.js";
 import { getScore, session, state } from "./state.js";
 import { getTotals } from "./scoring.js";

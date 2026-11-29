@@ -1,4 +1,3 @@
-/* global LEVELS */
 import { MAX_POINTS, TIME_LIMITS } from "../config.js";
 import { $, grid, home, quiz } from "../dom.js";
 import { getFeedback, getScore, session, state } from "../state.js";

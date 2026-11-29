@@ -1,4 +1,4 @@
-/* global LEVELS */
+import { LEVELS } from "../levels.js";
 import { SCORING, TIME_LIMITS, VF_OPTIONS } from "../config.js";
 import { $, grid } from "../dom.js";
 import { isSolved, session, state } from "../state.js";

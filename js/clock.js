@@ -1,4 +1,4 @@
-/* global LEVELS */
+import { LEVELS } from "./levels.js";
 import { grid, quiz } from "./dom.js";
 import { isSolved, session, state } from "./state.js";
 import { makeCard } from "./views/card.js";
